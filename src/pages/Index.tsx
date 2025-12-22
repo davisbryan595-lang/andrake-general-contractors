@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import MetaTags from "@/utils/metaTags";
 import Preloader from "@/components/Preloader";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
@@ -27,6 +28,7 @@ const Index = () => {
 
   return (
     <>
+      <MetaTags />
       {isLoading && <Preloader />}
       <div className={`${isLoading ? "opacity-0" : "opacity-100 transition-opacity duration-500"}`}>
         <Header />

@@ -1,8 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap');
 
 @layer base {
   :root {
@@ -208,5 +208,25 @@
 
   .text-gradient {
     @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+  }
+
+  /* Hide only Elfsight branding text, keep reviews visible */
+  .elfsight-app-d0e5bd77-86f2-447a-b3a1-f9d325e0857e [class*="branding"],
+  .elfsight-app-d0e5bd77-86f2-447a-b3a1-f9d325e0857e [class*="powered-by"],
+  .elfsight-app-d0e5bd77-86f2-447a-b3a1-f9d325e0857e [class*="attribution"] {
+    display: none !important;
+  }
+
+  /* Reduce gap between gallery and testimonials sections */
+  #testimonials {
+    padding-top: 2rem;
+    margin-top: -4rem;
+  }
+
+  @media (min-width: 768px) {
+    #testimonials {
+      padding-top: 3rem;
+      margin-top: -6rem;
+    }
   }
 }
