@@ -1,85 +1,60 @@
 import { useEffect, useRef } from "react";
-import { Star, Quote } from "lucide-react";
-
-const testimonials = [
-  {
-    name: "Michael Johnson",
-    location: "Bucks County, PA",
-    rating: 5,
-    text: "Andrake did an amazing job clearing out our property after a storm. They were professional, efficient, and left the place spotless. Highly recommend!",
-    service: "Tree Removal"
-  },
-  {
-    name: "Sarah Williams",
-    location: "Philadelphia, PA",
-    rating: 5,
-    text: "We needed a complete home cleanout after inheriting my grandmother's house. The team was respectful, thorough, and reasonably priced. They made a difficult time much easier.",
-    service: "Home Cleanout"
-  },
-  {
-    name: "David Chen",
-    location: "Montgomery County, PA",
-    rating: 5,
-    text: "Fast, reliable, and affordable debris removal. They showed up on time and finished the job quicker than expected. Will definitely use them again!",
-    service: "Debris Removal"
-  },
-  {
-    name: "Jennifer Martinez",
-    location: "Levittown, PA",
-    rating: 5,
-    text: "The demolition team was incredible. They safely removed an old shed and cleaned up everything. Communication was great throughout the entire process.",
-    service: "Demolition"
-  },
-  {
-    name: "Robert Thompson",
-    location: "Doylestown, PA",
-    rating: 5,
-    text: "Weekend availability was a lifesaver for us! They trimmed our large oak tree on a Saturday and did exceptional work. Very professional crew.",
-    service: "Tree Trimming"
-  },
-  {
-    name: "Lisa Anderson",
-    location: "Newtown, PA",
-    rating: 5,
-    text: "I've used Andrake multiple times now for various projects. Consistent quality, fair pricing, and they always go above and beyond. Truly the best in the area!",
-    service: "Multiple Services"
-  }
-];
-
-const StarRating = ({ rating }: { rating: number }) => {
-  return (
-    <div className="flex gap-1">
-      {[...Array(5)].map((_, index) => (
-        <Star
-          key={index}
-          className={`w-5 h-5 ${
-            index < rating ? "fill-orange-light text-orange-light" : "text-muted-foreground"
-          }`}
-        />
-      ))}
-    </div>
-  );
-};
 
 const Testimonials = () => {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("animate-fade-up");
+    // Load Elfsight platform script
+    const script = document.createElement("script");
+    script.src = "https://elfsightcdn.com/platform.js";
+    script.async = true;
+    document.body.appendChild(script);
+
+    // Hide Elfsight branding text after widget loads
+    const hideElfsightBranding = () => {
+      const widget = document.querySelector(".elfsight-app-d0e5bd77-86f2-447a-b3a1-f9d325e0857e");
+      if (widget) {
+        // Find and hide branding/text elements
+        const allElements = widget.querySelectorAll("*");
+        allElements.forEach((el) => {
+          const text = el.textContent?.trim() || "";
+
+          // Hide specific branding texts
+          if (
+            text === "Powered by Elfsight" ||
+            text === "Free Facebook Reviews Widget" ||
+            text.includes("Powered by Elfsight") && el.children.length === 0 ||
+            text.includes("Free Facebook Reviews Widget") && el.children.length === 0
+          ) {
+            el.style.display = "none !important";
+            el.style.height = "0 !important";
+            el.style.overflow = "hidden !important";
           }
         });
-      },
-      { threshold: 0.1 }
-    );
 
-    const elements = sectionRef.current?.querySelectorAll(".reveal");
-    elements?.forEach((el) => observer.observe(el));
+        // Also hide elements with specific class patterns
+        const brandingElements = widget.querySelectorAll(
+          "[class*='branding'], [class*='powered'], [class*='attribution'], [class*='free-text']"
+        );
+        brandingElements.forEach((el) => {
+          el.style.display = "none !important";
+          el.style.height = "0 !important";
+        });
+      }
+    };
 
-    return () => observer.disconnect();
+    // Try hiding immediately and then after delay in case widget loads later
+    hideElfsightBranding();
+    const timeout = setTimeout(hideElfsightBranding, 1000);
+    const timeout2 = setTimeout(hideElfsightBranding, 2000);
+
+    return () => {
+      if (script.parentNode) {
+        document.body.removeChild(script);
+      }
+      clearTimeout(timeout);
+      clearTimeout(timeout2);
+    };
   }, []);
 
   return (
@@ -97,34 +72,9 @@ const Testimonials = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {testimonials.map((testimonial, index) => (
-            <div
-              key={index}
-              className={`reveal opacity-0 stagger-${(index % 3) + 1} bg-background rounded-2xl p-6 relative group hover:shadow-xl transition-shadow duration-300`}
-            >
-              <Quote className="absolute top-6 right-6 w-10 h-10 text-accent/20 group-hover:text-accent/30 transition-colors" />
-              
-              <StarRating rating={testimonial.rating} />
-              
-              <p className="text-foreground mt-4 mb-6 leading-relaxed">
-                "{testimonial.text}"
-              </p>
-              
-              <div className="border-t border-border pt-4">
-                <div className="font-heading font-semibold text-foreground">
-                  {testimonial.name}
-                </div>
-                <div className="text-sm text-muted-foreground">
-                  {testimonial.location}
-                </div>
-                <span className="inline-block mt-2 text-xs px-3 py-1 bg-accent/10 text-accent rounded-full">
-                  {testimonial.service}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
+        {/* Elfsight Facebook Reviews | Andrake Facebook Reviews */}
+        <script src="https://elfsightcdn.com/platform.js" async></script>
+        <div className="elfsight-app-d0e5bd77-86f2-447a-b3a1-f9d325e0857e" data-elfsight-app-lazy></div>
       </div>
     </section>
   );

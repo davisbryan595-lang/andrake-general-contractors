@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Phone, Facebook, Instagram, Twitter } from "lucide-react";
+import { Menu, X, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/logo.png";
 
@@ -79,36 +79,6 @@ const Header = () => {
           </ul>
 
           <div className="hidden lg:flex items-center gap-4">
-            {/* Social Icons */}
-            <div className="flex items-center gap-2">
-              <a
-                href="https://facebook.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 bg-accent/10 rounded-full flex items-center justify-center hover:bg-accent hover:text-cream transition-colors"
-                aria-label="Facebook"
-              >
-                <Facebook className="w-4 h-4" />
-              </a>
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 bg-accent/10 rounded-full flex items-center justify-center hover:bg-accent hover:text-cream transition-colors"
-                aria-label="Instagram"
-              >
-                <Instagram className="w-4 h-4" />
-              </a>
-              <a
-                href="https://twitter.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 bg-accent/10 rounded-full flex items-center justify-center hover:bg-accent hover:text-cream transition-colors"
-                aria-label="Twitter"
-              >
-                <Twitter className="w-4 h-4" />
-              </a>
-            </div>
             <a href="tel:267-884-1428" className="flex items-center gap-2 text-foreground hover:text-accent transition-colors">
               <Phone className="w-4 h-4" />
               <span className="font-medium">267-884-1428</span>

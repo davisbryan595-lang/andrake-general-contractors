@@ -19,7 +19,7 @@ const services = [
   },
   {
     icon: HardHat,
-    title: "Demolition Services",
+    title: "Interior Renovations",
     description: "Safe and controlled demolition for sheds, decks, pools, interior structures, and more.",
   },
   {

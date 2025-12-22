@@ -25,12 +25,22 @@ const galleryImages = [
   { src: gallery12, alt: "Stump removal and yard cleanup" },
   { src: gallery3, alt: "Residential property after cleanup" },
   { src: gallery4, alt: "Home exterior maintenance" },
-  { src: gallery6, alt: "Tree branch removal close-up" },
+  { src: "https://cdn.builder.io/api/v1/image/assets%2Fbbaa1bd46cba4346a5396fea34722449%2Fb402f3e473914495b57230af71fded85?format=webp&width=800", alt: "Interior renovation project" },
+  { src: "https://cdn.builder.io/api/v1/image/assets%2Fbbaa1bd46cba4346a5396fea34722449%2F6f89bf8a351644278327d901559218d2?format=webp&width=800", alt: "Project update image 1" },
+  { src: "https://cdn.builder.io/api/v1/image/assets%2Fbbaa1bd46cba4346a5396fea34722449%2Fa85501d0bea94b47b2ef4d6c066ac9ab?format=webp&width=800", alt: "Project update image 2" },
+  { src: "https://cdn.builder.io/api/v1/image/assets%2Fbbaa1bd46cba4346a5396fea34722449%2Fdb6c494cb01441a3bb6cee27d05b5678?format=webp&width=800", alt: "Project update image 3" },
+  { src: "https://cdn.builder.io/api/v1/image/assets%2Fbbaa1bd46cba4346a5396fea34722449%2Fe1246e14b3f24defb3b3784b873c3cb8?format=webp&width=800", alt: "Project update image 4" },
+  { src: "https://cdn.builder.io/api/v1/image/assets%2Fbbaa1bd46cba4346a5396fea34722449%2Fc707713210ab47fabf7edf46b99a95be?format=webp&width=800", alt: "Project update image 5" },
+  { src: "https://cdn.builder.io/api/v1/image/assets%2Fbbaa1bd46cba4346a5396fea34722449%2F5c8c1214b1ac4b428d59f86e3f902e97?format=webp&width=800", alt: "andrake6" },
+  { src: "https://cdn.builder.io/o/assets%2Fbbaa1bd46cba4346a5396fea34722449%2F25825fc47eca4a7cb5dce1540224ace6?alt=media&token=6edff977-62af-4d3b-b513-b1ae468cfa03&apiKey=bbaa1bd46cba4346a5396fea34722449", alt: "andrake-video", type: "video" },
 ];
 
 const Gallery = () => {
   const sectionRef = useRef<HTMLElement>(null);
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const [selectedImage, setSelectedImage] = useState<{
+    src: string;
+    type?: string;
+  } | null>(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -72,18 +82,33 @@ const Gallery = () => {
               className={`reveal opacity-0 stagger-${(index % 3) + 1} group relative overflow-hidden rounded-xl cursor-pointer ${
                 index === 0 || index === 2 ? "md:col-span-1 md:row-span-2" : ""
               }`}
-              onClick={() => setSelectedImage(image.src)}
+              onClick={() => setSelectedImage({ src: image.src, type: image.type })}
             >
-              <img
-                src={image.src}
-                alt={image.alt}
-                className="w-full h-48 md:h-full object-cover transition-transform duration-500 group-hover:scale-110"
-              />
+              {image.type === "video" ? (
+                <div className="w-full h-48 md:h-full bg-black flex items-center justify-center transition-transform duration-500 group-hover:scale-110">
+                  <div className="text-center">
+                    <div className="text-5xl text-cream mb-2">▶</div>
+                    <p className="text-cream text-xs font-semibold">{image.alt}</p>
+                  </div>
+                </div>
+              ) : (
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  className="w-full h-48 md:h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+              )}
               <div className="absolute inset-0 bg-brown-dark/0 group-hover:bg-brown-dark/40 transition-colors duration-300" />
               <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <span className="text-cream font-semibold text-sm px-4 py-2 bg-accent/80 rounded-full">
-                  View
-                </span>
+                {image.type === "video" ? (
+                  <span className="text-cream font-semibold text-sm px-4 py-2 bg-accent/80 rounded-full">
+                    ▶ Play
+                  </span>
+                ) : (
+                  <span className="text-cream font-semibold text-sm px-4 py-2 bg-accent/80 rounded-full">
+                    View
+                  </span>
+                )}
               </div>
             </div>
           ))}
@@ -102,11 +127,19 @@ const Gallery = () => {
           >
             <X className="w-8 h-8" />
           </button>
-          <img
-            src={selectedImage}
-            alt="Gallery preview"
-            className="max-w-full max-h-[90vh] object-contain rounded-lg animate-scale-in"
-          />
+          {selectedImage.type === "video" ? (
+            <video
+              src={selectedImage.src}
+              controls
+              className="max-w-full max-h-[90vh] object-contain rounded-lg animate-scale-in"
+            />
+          ) : (
+            <img
+              src={selectedImage.src}
+              alt="Gallery preview"
+              className="max-w-full max-h-[90vh] object-contain rounded-lg animate-scale-in"
+            />
+          )}
         </div>
       )}
     </section>
