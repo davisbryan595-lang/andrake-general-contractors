@@ -33,6 +33,8 @@ const galleryImages = [
   { src: "https://cdn.builder.io/api/v1/image/assets%2Fbbaa1bd46cba4346a5396fea34722449%2Fc707713210ab47fabf7edf46b99a95be?format=webp&width=800", alt: "Project update image 5" },
   { src: "https://cdn.builder.io/api/v1/image/assets%2Fbbaa1bd46cba4346a5396fea34722449%2F5c8c1214b1ac4b428d59f86e3f902e97?format=webp&width=800", alt: "andrake6" },
   { src: "https://cdn.builder.io/o/assets%2Fbbaa1bd46cba4346a5396fea34722449%2F25825fc47eca4a7cb5dce1540224ace6?alt=media&token=6edff977-62af-4d3b-b513-b1ae468cfa03&apiKey=bbaa1bd46cba4346a5396fea34722449", alt: "andrake-video", type: "video" },
+  { src: "https://cdn.builder.io/api/v1/image/assets%2Fbbaa1bd46cba4346a5396fea34722449%2F5d82676588ad4cf198b4f73b39310f69?format=webp&width=800&height=1200", alt: "Landscape design with rock edging and plantings" },
+  { src: "https://cdn.builder.io/api/v1/image/assets%2Fbbaa1bd46cba4346a5396fea34722449%2F5b6a99860ea044b9b6e7ed009575f0ca?format=webp&width=800&height=1200", alt: "Modern kitchen renovation project" },
 ];
 
 const Gallery = () => {
